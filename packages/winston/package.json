@@ -36,7 +36,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   },
   "peerDependencies": {
     "winston-transport": "^4.9.0"
