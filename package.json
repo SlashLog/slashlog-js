@@ -7,6 +7,6 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "npm test --workspaces"
+    "test": "node scripts/check-shared.js && npm test --workspaces"
   }
 }

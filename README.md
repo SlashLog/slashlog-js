@@ -5,6 +5,7 @@ Open-source packages for sending logs to [SlashLog](https://slashlog.dev).
 | Package | For |
 |---|---|
 | [`@slashlog/winston`](packages/winston) | [winston](https://github.com/winstonjs/winston) |
+| [`@slashlog/pino`](packages/pino) | [pino](https://github.com/pinojs/pino) |
 
 ## Development
 
@@ -18,8 +19,12 @@ npm test
 ## Releasing
 
 1. Update the package's `version` in its `package.json` and move its `CHANGELOG.md` entries under the new version.
-2. Commit, then tag and push: `git tag winston-v0.1.0 && git push origin main winston-v0.1.0`.
-3. The **Publish** workflow tests and publishes it to npm with provenance.
+2. Commit, then tag and push `<package>-v<version>`, e.g. `git tag pino-v0.1.0 && git push origin main pino-v0.1.0`.
+3. Approve the run in the GitHub environment `npm`. The **Publish** workflow tests and publishes it to npm with
+   provenance, through npm trusted publishing (no token).
+
+Batching, retries and the queue live in `sender.js`, one identical copy per package (each package installs alone).
+Change it in one package and copy it to the others: `npm test` fails while they differ.
 
 ## Security
 

@@ -1,9 +1,9 @@
 name: Publish
 
-# Push a tag like winston-v0.1.0 to publish packages/winston at that version.
+# Push a tag like winston-v0.1.0 or pino-v0.1.0 to publish packages/<name> at that version.
 on:
   push:
-    tags: ['winston-v*']
+    tags: ['winston-v*', 'pino-v*']
 
 permissions:
   contents: read
@@ -26,12 +26,18 @@ jobs:
       - run: npm ci
       - run: npm audit signatures
       - run: npm test
-      - name: Tag matches package version
-        run: |
-          want="${GITHUB_REF_NAME#winston-v}"
-          have="$(node -p "require('./packages/winston/package.json').version")"
-          [ "$want" = "$have" ] || { echo "tag $want but package.json says $have"; exit 1; }
-      - run: npm publish --workspace packages/winston --provenance --access public
+      - name: Package and version from the tag
+        id: pkg
         env:
-          # Only for the first release, before trusted publishing is set up on npmjs.com; then delete the secret.
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="${TAG%%-v*}"
+          want="${TAG#*-v}"
+          case "$name" in winston|pino) ;; *) echo "unknown package in tag $TAG"; exit 1 ;; esac
+          have="$(node -p "require('./packages/$name/package.json').version")"
+          [ "$want" = "$have" ] || { echo "tag says $want but packages/$name/package.json says $have"; exit 1; }
+          echo "dir=packages/$name" >> "$GITHUB_OUTPUT"
+      - run: npm publish --workspace "${{ steps.pkg.outputs.dir }}" --provenance --access public
+        env:
+          # Only for a package's first release, before trusted publishing is set up for it on npmjs.com; then delete.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

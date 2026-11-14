@@ -1,0 +1,49 @@
+{
+  "name": "@slashlog/pino",
+  "version": "0.1.0",
+  "description": "pino transport for SlashLog: batched, gzipped, retried log shipping over HTTPS",
+  "keywords": [
+    "pino",
+    "pino-transport",
+    "transport",
+    "logging",
+    "logs",
+    "slashlog",
+    "papertrail"
+  ],
+  "homepage": "https://github.com/SlashLog/slashlog-js/tree/main/packages/pino#readme",
+  "bugs": "https://github.com/SlashLog/slashlog-js/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SlashLog/slashlog-js.git",
+    "directory": "packages/pino"
+  },
+  "license": "MIT",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "sender.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "pino": "10.4.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
