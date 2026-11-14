@@ -1,0 +1,12 @@
+{
+  "name": "slashlog-js",
+  "private": true,
+  "description": "SlashLog's open-source JavaScript packages",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces"
+  }
+}

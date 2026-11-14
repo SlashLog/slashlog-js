@@ -1,0 +1,15 @@
+# Weekly updates, each version at least 7 days old (like .npmrc's min-release-age). Security updates skip the wait.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "09:00", timezone: America/Los_Angeles }
+    cooldown: { default-days: 7 }
+    groups:
+      all: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "09:00", timezone: America/Los_Angeles }
+    cooldown: { default-days: 7 }
+    groups:
+      all: { patterns: ["*"] }

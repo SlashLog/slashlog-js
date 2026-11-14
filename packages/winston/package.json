@@ -1,0 +1,52 @@
+{
+  "name": "@slashlog/winston",
+  "version": "0.1.0",
+  "description": "winston transport for SlashLog: batched, gzipped, retried log shipping over HTTPS",
+  "keywords": [
+    "winston",
+    "winston-transport",
+    "transport",
+    "logging",
+    "logs",
+    "slashlog",
+    "papertrail"
+  ],
+  "homepage": "https://github.com/SlashLog/slashlog-js/tree/main/packages/winston#readme",
+  "bugs": "https://github.com/SlashLog/slashlog-js/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SlashLog/slashlog-js.git",
+    "directory": "packages/winston"
+  },
+  "license": "MIT",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "peerDependencies": {
+    "winston-transport": "^4.9.0"
+  },
+  "devDependencies": {
+    "winston": "3.19.0",
+    "winston-transport": "4.9.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

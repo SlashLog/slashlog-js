@@ -1,0 +1,37 @@
+name: Publish
+
+# Push a tag like winston-v0.1.0 to publish packages/winston at that version.
+on:
+  push:
+    tags: ['winston-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm audit signatures
+      - run: npm test
+      - name: Tag matches package version
+        run: |
+          want="${GITHUB_REF_NAME#winston-v}"
+          have="$(node -p "require('./packages/winston/package.json').version")"
+          [ "$want" = "$have" ] || { echo "tag $want but package.json says $have"; exit 1; }
+      - run: npm publish --workspace packages/winston --provenance --access public
+        env:
+          # Only for the first release, before trusted publishing is set up on npmjs.com; then delete the secret.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
