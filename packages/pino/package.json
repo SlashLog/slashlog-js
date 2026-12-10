@@ -1,6 +1,6 @@
 {
   "name": "@slashlog/pino",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "pino transport for SlashLog: batched, gzipped, retried log shipping over HTTPS",
   "keywords": [
     "pino",

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.1.1
+
+- Published by SlashLog from GitHub Actions through npm trusted publishing, with provenance.
 - Internal: batching, retries and the queue moved to `sender.js`, shared with `@slashlog/pino`. No change in behavior.
 
 ## 0.1.0

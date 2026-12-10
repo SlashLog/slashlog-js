@@ -37,7 +37,6 @@ jobs:
           have="$(node -p "require('./packages/$name/package.json').version")"
           [ "$want" = "$have" ] || { echo "tag says $want but packages/$name/package.json says $have"; exit 1; }
           echo "dir=packages/$name" >> "$GITHUB_OUTPUT"
+      # npm trusted publishing (OIDC, id-token above): no token. Set up per package on npmjs.com (Settings › Trusted
+      # Publisher: SlashLog/slashlog-js, publish.yml, environment npm, Allow npm publish).
       - run: npm publish --workspace "${{ steps.pkg.outputs.dir }}" --provenance --access public
-        env:
-          # Only for a package's first release, before trusted publishing is set up for it on npmjs.com; then delete.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
